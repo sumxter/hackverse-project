@@ -3,16 +3,8 @@ let queueMinutes = 4;
 
 // Save API Key safely in browser memory
 function saveApiKey() {
-  const key = document.getElementById("apiKeyInput").value.trim();
-  const status = document.getElementById("keyStatus");
-  if (!key) {
-    status.textContent = "Status: Please paste a valid API key.";
-    status.style.color = "red";
-    return;
-  }
-  sessionStorage.setItem("GEMINI_API_KEY", key);
-  status.textContent = "Status: Connected & Ready!";
-  status.style.color = "green";
+  document.getElementById("keyStatus").textContent =
+    "Status: API key is managed securely by the backend server.";
 }
 
 // Library Seat Booking Feature
@@ -102,15 +94,10 @@ function fillPrompt(text) {
 
 // Call Gemini API with real-time campus context
 async function askGemini() {
-  const apiKey = sessionStorage.getItem("GEMINI_API_KEY") || document.getElementById("apiKeyInput").value.trim();
   const query = document.getElementById("userQuery").value.trim();
   const responseBox = document.getElementById("aiResponseBox");
   const askBtn = document.getElementById("askBtn");
 
-  if (!apiKey) {
-    responseBox.textContent = "⚠️ Please paste your Gemini API Key at the top first.";
-    return;
-  }
   if (!query) {
     responseBox.textContent = "⚠️ Please type a question first.";
     return;
@@ -118,9 +105,8 @@ async function askGemini() {
 
   askBtn.disabled = true;
   askBtn.textContent = "Thinking...";
-  responseBox.textContent = "Connecting to Gemini AI...";
+  responseBox.textContent = "Connecting to Smart Campus AI...";
 
-  // Give Gemini live context about your campus state
   const campusContext = `
 You are the Smart Campus AI Assistant for a college campus.
 Live Campus Data right now:
@@ -135,27 +121,20 @@ Student Question: ${query}
 `;
 
   try {
-    const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: campusContext }] }]
-        })
-      }
-    );
+    const response = await fetch("/api/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ prompt: campusContext })
+    });
 
     const data = await response.json();
-
     if (!response.ok) {
-      throw new Error(data.error?.message || "API request failed");
+      throw new Error(data.error || "API request failed");
     }
 
-    const aiText = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response received.";
-    responseBox.textContent = aiText;
+    responseBox.textContent = data.text || "No response received.";
   } catch (error) {
-    responseBox.textContent = `❌ Error: ${error.message}\n\nTip: Double-check that your Gemini API key is copied properly and you have internet access.`;
+    responseBox.textContent = `❌ Error: ${error.message}`;
   } finally {
     askBtn.disabled = false;
     askBtn.textContent = "Ask AI";
