@@ -38,6 +38,41 @@ function simulateCrowd() {
   updateCampusDisplay();
 }
 
+// Refresh campus shuttle demo status
+function refreshBus() {
+  const options = [
+    { time: "4 mins", status: "Seats Available — 12 left", className: "badge green" },
+    { time: "9 mins", status: "Almost Full — 3 left", className: "badge red" },
+    { time: "16 mins", status: "Seats Available — 20 left", className: "badge green" }
+  ];
+  const result = options[Math.floor(Math.random() * options.length)];
+  document.getElementById("busTime").textContent = result.time;
+  const busStatus = document.getElementById("busStatus");
+  busStatus.textContent = result.status;
+  busStatus.className = result.className;
+}
+
+// Set an in-browser reminder timer
+function setReminder() {
+  const text = document.getElementById("reminderText").value.trim();
+  const minutes = Number(document.getElementById("reminderMinutes").value);
+  const result = document.getElementById("reminderResult");
+
+  if (!text) {
+    result.textContent = "⚠️ Please enter a reminder.";
+    return;
+  }
+  if (!Number.isFinite(minutes) || minutes < 1) {
+    result.textContent = "⚠️ Enter at least 1 minute.";
+    return;
+  }
+
+  result.textContent = `⏰ Reminder set: “${text}” in ${minutes} minute(s).`;
+  window.setTimeout(() => {
+    alert(`Study Reminder: ${text}`);
+  }, minutes * 60 * 1000);
+}
+
 function updateCampusDisplay() {
   document.getElementById("seatCount").textContent = availableSeats;
   document.getElementById("waitTime").textContent = `${queueMinutes} mins`;
@@ -101,7 +136,7 @@ Student Question: ${query}
 
   try {
     const response = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash-lite:generateContent?key=${encodeURIComponent(apiKey)}`,
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -126,3 +161,11 @@ Student Question: ${query}
     askBtn.textContent = "Ask AI";
   }
 }
+
+// Press Enter to ask the campus assistant
+window.addEventListener("DOMContentLoaded", () => {
+  const queryInput = document.getElementById("userQuery");
+  queryInput?.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") askGemini();
+  });
+});

@@ -75,6 +75,39 @@
         AI answers will appear here...
       </div>
     </section>
+
+    <!-- Additional Campus Features -->
+    <div class="grid">
+      <section class="card">
+        <h2>🚌 Campus Shuttle Tracker</h2>
+        <p class="subtitle">Next shuttle and seat availability.</p>
+        <div class="stat-box">
+          Next Bus: <span id="busTime">10 mins</span>
+        </div>
+        <p id="busStatus" class="badge green">Seats Available — 18 left</p>
+        <button onclick="refreshBus()">Refresh Shuttle Status</button>
+      </section>
+
+      <section class="card">
+        <h2>⏰ Study Reminder</h2>
+        <p class="subtitle">Set a focused study or class reminder.</p>
+        <div class="input-row">
+          <input type="text" id="reminderText" placeholder="Reminder: Assignment deadline" />
+          <input type="number" id="reminderMinutes" min="1" max="180" value="30" aria-label="Minutes" />
+        </div>
+        <button onclick="setReminder()">Set Reminder</button>
+        <p id="reminderResult" class="result-text"></p>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>📢 Campus Notice Board</h2>
+      <div id="noticeList" class="notice-list">
+        <article><strong>Library</strong><span>Exam week: 24-hour reading room opens tonight.</span></article>
+        <article><strong>Canteen</strong><span>New evening menu available from 5:00 PM.</span></article>
+        <article><strong>Placement Cell</strong><span>Mock interview registration closes Friday.</span></article>
+      </div>
+    </section>
   </main>
 
   <script src="script.js"></script>
