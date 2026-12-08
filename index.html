@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Campus AI Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>🎓 Smart Campus AI Assistant</h1>
+    <p>Real-time Library Seats, Queue-Free Canteen & Gemini Campus Helpdesk</p>
+  </header>
+
+  <main class="container">
+    <!-- API Key Setup Bar -->
+    <section class="card api-card">
+      <h2>🔑 Step 1: Connect Gemini API</h2>
+      <div class="input-row">
+        <input type="password" id="apiKeyInput" placeholder="Paste your Gemini API Key here (from aistudio.google.com)" />
+        <button onclick="saveApiKey()">Save Key</button>
+      </div>
+      <small id="keyStatus">Status: Not connected yet</small>
+    </section>
+
+    <!-- Problem 1 & 2: Live Library & Canteen Status -->
+    <div class="grid">
+      <section class="card">
+        <h2>📚 Live Library Seat Tracker</h2>
+        <p class="subtitle">Problem: Students walk to the library only to find zero seats.</p>
+        <div class="stat-box">
+          <span id="seatCount">18</span> / 60 Seats Available
+        </div>
+        <p id="libraryAdvice" class="badge green">Low Crowd — Great time to study!</p>
+        <div class="btn-group">
+          <button onclick="bookSeat()">Reserve 1 Seat</button>
+          <button class="secondary" onclick="simulateCrowd()">Simulate Peak Hour</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>🍔 Canteen Queue & Pre-Order</h2>
+        <p class="subtitle">Problem: Long lunch queues waste student break time.</p>
+        <div class="stat-box">
+          Current Wait Time: <span id="waitTime">4 mins</span>
+        </div>
+        <select id="foodSelect">
+          <option value="Poha & Chai">Poha & Chai (Ready in 3 mins)</option>
+          <option value="Veg Sandwich">Veg Sandwich (Ready in 5 mins)</option>
+          <option value="Masala Dosa">Masala Dosa (Ready in 7 mins)</option>
+          <option value="Cold Coffee">Cold Coffee (Ready in 2 mins)</option>
+        </select>
+        <button onclick="preOrderFood()">Pre-Order & Get Pickup Token</button>
+        <p id="orderResult" class="result-text"></p>
+      </section>
+    </div>
+
+    <!-- Core Gemini AI Feature -->
+    <section class="card ai-card">
+      <h2>✨ Ask Smart Campus AI (Powered by Gemini)</h2>
+      <p class="subtitle">Ask anything about library seats, canteen wait times, exam rules, or campus help.</p>
+      
+      <div class="quick-prompts">
+        <button class="chip" onclick="fillPrompt('Are there enough seats in the library right now and what is the canteen wait time?')">Check Live Status</button>
+        <button class="chip" onclick="fillPrompt('I only have 15 minutes between classes. Should I eat at the canteen or go to the library?')">15-Min Break Advice</button>
+        <button class="chip" onclick="fillPrompt('Where do I submit my first-year assignment and what are library timings?')">Campus Rules & Timings</button>
+      </div>
+
+      <div class="input-row">
+        <input type="text" id="userQuery" placeholder="Type your campus question in English or Hinglish..." />
+        <button id="askBtn" onclick="askGemini()">Ask AI</button>
+      </div>
+
+      <div id="aiResponseBox" class="response-box">
+        AI answers will appear here...
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
